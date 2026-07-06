@@ -63,3 +63,6 @@ else:
     finally:
         font.enableUpdateInterface()
     print("Done: %d flattened, %d decomposed." % (len(flat_layers), len(decomp_layers)))
+    
+    
+git push origin `git subtree split --prefix specimen/_site main`:lavasciuga-specimen --force
