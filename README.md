@@ -14,6 +14,8 @@ To preserve its identity as a signage typeface, I designed it with a single opti
 
 Aiming to create an accessible and versatile typeface, I developed Lavasciuga with extended Cyrillic, extended Latin, and Greek character sets.
 
+Its soft, simple shapes also draw on the lettering of children's books, and make it easy to use in them. With almost 600 languages covered, a book can keep the same typeface across its translations.
+
 Lavasciuga is a variable font with one weight axis, from Regular to a very full Black. Letters keep the same height at every weight, so the whole range can share the same sign.
 
 The curves are soft and controlled, carefully crafted to convey a consistent stroke weight throughout. Spacing is deliberately tight, helping fill any of your laundromat or gelateria sign. All overlapping components have been flattened at every weight, allowing the typeface to work seamlessly in outline styles, especially inner ones.
@@ -21,7 +23,7 @@ The curves are soft and controlled, carefully crafted to convey a consistent str
 The result is a friendly but structured typeface that reminds me of the small urban landscapes of Italy as I remember them from childhood.
 
 
-**Current version: 2.0.0** · [View specimen](https://lucabessiaristei.github.io/Lavasciuga-Font/)
+**Current version: 2.0.0** · [Download](https://github.com/lucabessiaristei/Lavasciuga-Font/releases/latest/download/Lavasciuga.zip) · [View specimen](https://lucabessiaristei.github.io/Lavasciuga-Font/)
 
 
 <br>
