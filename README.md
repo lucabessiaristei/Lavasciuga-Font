@@ -23,7 +23,7 @@ The curves are soft and controlled, carefully crafted to convey a consistent str
 The result is a friendly but structured typeface that reminds me of the small urban landscapes of Italy as I remember them from childhood.
 
 
-**Current version: 2.0.0** · [Download](fonts) · [View specimen](https://lucabessiaristei.github.io/Lavasciuga-Font/)
+**Current version: 2.0.0** · [Download](fonts) · [View specimen](https://lavasciuga.lucabessiaristei.it/)
 
 
 <br>
