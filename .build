@@ -1,68 +1,12 @@
-fontmake -g "/Users/lucabessiaristei/Library/Mobile Documents/com~apple~CloudDocs/MAIN/PERSONAL/DESFUN/Gautte Font/Lavasciuga-repo/sources/Lavasciuga-polished-flat.glyphs" -i -o ttf --filter FlattenComponentsFilter --filter DecomposeTransformedComponentsFilter --output-dir "/Users/lucabessiaristei/Library/Mobile Documents/com~apple~CloudDocs/MAIN/PERSONAL/DESFUN/Gautte Font/Lavasciuga-repo/fonts/ttf"
+# 1. flat source from the working source (local tool, not in the repo)
+python3 _tools/flatten/flatten.py sources/Lavasciuga-variable.glyphs sources/Lavasciuga-variable-flat.glyphs
 
+# 2. variable, static and web fonts
+sh sources/build.sh
 
-# Flatten "to-flat" + decompose "to-decompose" (selected master)
-from GlyphsApp import Glyphs, LINE
-import math
+# 3. specimen (local sources, only _site is in the repo)
+cp "fonts/webfonts/Lavasciuga[wght].woff2" specimen/src/fonts/Lavasciuga-Variable.woff2
+cd specimen && yarn fontdata && yarn build && cd ..
 
-font = Glyphs.font
-mid = font.selectedFontMaster.id
-
-flat_layers = [g.layers[mid] for g in font.glyphs if "to-flat" in g.tags]
-decomp_layers = [g.layers[mid] for g in font.glyphs if "to-decompose" in g.tags]
-
-COLINEAR_EPS = 1.5  # perp distance under which a line-line node counts as redundant
-
-def perp_dist(p, a, c):
-    dx, dy = c.x - a.x, c.y - a.y
-    L = math.hypot(dx, dy)
-    if L == 0:
-        return math.hypot(p.x - a.x, p.y - a.y)
-    return abs((p.x - a.x) * dy - (p.y - a.y) * dx) / L
-
-def remove_near_colinear(layer, eps=COLINEAR_EPS):
-    # remove line-line corner nodes within eps of the straight line between
-    # their neighbours: catches fontbakery near-colinear cases that
-    # cleanUpPaths leaves (above its own tolerance)
-    for path in layer.paths:
-        changed = True
-        while changed:
-            changed = False
-            nodes = path.nodes
-            n = len(nodes)
-            if n < 3:
-                break
-            for i in range(n):
-                b = nodes[i]
-                nxt = nodes[(i + 1) % n]
-                if b.type != LINE or nxt.type != LINE:
-                    continue  # need a line into b and a line out of b
-                prv = nodes[(i - 1) % n]
-                if perp_dist(b.position, prv.position, nxt.position) < eps:
-                    path.removeNodeCheckKeepShape_(b)
-                    changed = True
-                    break
-
-if not flat_layers and not decomp_layers:
-    print("No glyphs tagged to-flat or to-decompose.")
-else:
-    font.disableUpdateInterface()
-    try:
-        for layer in flat_layers:
-            layer.decomposeComponents()
-            layer.removeOverlap()
-            layer.roundCoordinates()
-            layer.removeOverlap()        # second pass merges duplicates after rounding
-            layer.cleanUpPaths()         # native tidy: coincident + redundant nodes
-            remove_near_colinear(layer)  # residual sub-tolerance colinear nodes
-            layer.correctPathDirection()
-            print("Flattened: %s" % layer.parent.name)
-        for layer in decomp_layers:
-            layer.decomposeComponents()
-            print("Decomposed: %s" % layer.parent.name)
-    finally:
-        font.enableUpdateInterface()
-    print("Done: %d flattened, %d decomposed." % (len(flat_layers), len(decomp_layers)))
-    
-    
+# 4. publish the specimen after committing _site
 git push origin `git subtree split --prefix specimen/_site main`:lavasciuga-specimen --force

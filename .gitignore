@@ -6,6 +6,7 @@
 # Glyphs backups
 *.glyphs~
 *.glyphx
+*(Autosaved).glyphs
 sources/Lavasciuga-polished-bk180626.glyphs
 
 # Font build output (keep only final fonts in /fonts)
@@ -17,6 +18,10 @@ __pycache__/
 # fontmake / fonttools temp
 *.vfb.bak
 *.otf.bak
+
+# Local tools and leftovers
+_tools/
+_to_delete/
 
 # Environment
 .venv/

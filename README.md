@@ -14,15 +14,42 @@ To preserve its identity as a signage typeface, I designed it with a single opti
 
 Aiming to create an accessible and versatile typeface, I developed Lavasciuga with extended Cyrillic, extended Latin, and Greek character sets.
 
-The curves are soft and controlled, carefully crafted to convey a consistent stroke weight throughout. Spacing is deliberately tight, helping fill any of your laundromat or gelateria sign. All overlapping components have been flattened, allowing the typeface to work seamlessly in outline styles.
+Lavasciuga is a variable font with one weight axis, from Regular to a very full Black. Letters keep the same height at every weight, so the whole range can share the same sign.
+
+The curves are soft and controlled, carefully crafted to convey a consistent stroke weight throughout. Spacing is deliberately tight, helping fill any of your laundromat or gelateria sign. All overlapping components have been flattened at every weight, allowing the typeface to work seamlessly in outline styles, especially inner ones.
 
 The result is a friendly but structured typeface that reminds me of the small urban landscapes of Italy as I remember them from childhood.
 
 
-**Current version: 1.0.0** · [View specimen](https://lucabessiaristei.github.io/Lavasciuga-Font/)
+**Current version: 1.5.0** · [View specimen](https://lucabessiaristei.github.io/Lavasciuga-Font/)
 
 
 <br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="documentation/weights_white.svg">
+  <source media="(prefers-color-scheme: light)" srcset="documentation/weights_black.svg">
+  <img src="documentation/weights_black.svg" alt="Lavasciuga, from Regular to Black" width="700">
+</picture>
+
+## Fonts
+
+| Folder | Content |
+| --- | --- |
+| [`fonts/variable`](fonts/variable) | Variable font, `wght` 400 to 900 |
+| [`fonts/ttf`](fonts/ttf) | Static fonts: Regular 400, Medium 500, SemiBold 600, Bold 700, ExtraBold 800, Black 900 |
+| [`fonts/webfonts`](fonts/webfonts) | Variable font as WOFF2 |
+
+> **Updating from 1.0:** the only weight of version 1.0 was called Bold. It is now Regular (400), and Bold (700) is a new, heavier weight. Version 1.0 is in [`archive/v1.0.0`](archive/v1.0.0).
+
+## What's new in 1.5
+
+- Variable font with a new Black weight
+- Spacing slightly looser, new spacing and kerning for both ends of the weight range
+- New currency signs: naira, peso, dong, tenge, manat, cedi, Turkish lira and bitcoin
+- New symbols: numero, ⅓ ⅔, daggers, logical not, ↔ and ↕
+- Optional TT ligature (`dlig`)
+- Greek language support completed: accents and kerning now work on Greek letters too
 
 ## Glyphs 3 Coverage
 
@@ -46,10 +73,19 @@ Abaza, Abkhazian, Adyghe, Aghul, Andi, Archi, Avaric, Bashkir, Belarusian, Bezht
 
 </details>
 
+## Build
+
+The editable source is `sources/Lavasciuga-variable.glyphs` (Glyphs 4, file format 3). Fonts are built from its flattened copy, `sources/Lavasciuga-variable-flat.glyphs`:
+
+```
+pip install fontmake axisregistry brotli
+sh sources/build.sh
+```
+
+`scripts` contains the Glyphs scripts I use to draw and space the font. The spacing script uses the HT Letterspacer engine, which is included in `scripts-lib/htls` under its own license (GPL v3).
+
 ## Roadmap
 
-### v1.5
-- Regular and Black weight + Variable
 - Polytonic and Coptic Greek?
 - IPA
 

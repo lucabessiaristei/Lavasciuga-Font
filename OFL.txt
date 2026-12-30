@@ -1,4 +1,4 @@
-Copyright (c) 2026, Luca Bessi Aristei (info@lucabessiaristei.it),
+Copyright 2026 The Lavasciuga Project Authors (https://github.com/lucabessiaristei/Lavasciuga-Font)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
