@@ -21,7 +21,7 @@ The curves are soft and controlled, carefully crafted to convey a consistent str
 The result is a friendly but structured typeface that reminds me of the small urban landscapes of Italy as I remember them from childhood.
 
 
-**Current version: 1.5.0** · [View specimen](https://lucabessiaristei.github.io/Lavasciuga-Font/)
+**Current version: 2.0.0** · [View specimen](https://lucabessiaristei.github.io/Lavasciuga-Font/)
 
 
 <br>
@@ -42,7 +42,7 @@ The result is a friendly but structured typeface that reminds me of the small ur
 
 > **Updating from 1.0:** the only weight of version 1.0 was called Bold. It is now Regular (400), and Bold (700) is a new, heavier weight. Version 1.0 is in [`archive/v1.0.0`](archive/v1.0.0).
 
-## What's new in 1.5
+## What's new in 2.0
 
 - Variable font with a new Black weight
 - Spacing slightly looser, new spacing and kerning for both ends of the weight range
